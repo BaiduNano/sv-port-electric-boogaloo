@@ -150,7 +150,7 @@
                         </h3>
 
                         <p
-                            class="m-0 font-sans text-sm leading-relaxed text-gray sm:text-base"
+                            class="m-0 whitespace-pre-line font-sans text-sm leading-relaxed text-gray sm:text-base"
                         >
                             {project.description}
                         </p>

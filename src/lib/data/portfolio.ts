@@ -32,9 +32,10 @@ function getAssetUrl(fileName: string): string {
 }
 
 const config = configJson as SiteConfig;
+// Loads every project JSON file inside src/lib/data/projects/ in reverse order (newest first)
 const projectList: Project[] = Object.entries(projectFiles)
     .sort(([pathA], [pathB]) =>
-        pathA.localeCompare(pathB, undefined, { numeric: true }),
+        pathB.localeCompare(pathA, undefined, { numeric: true }),
     )
     .map(([, project]) => project);
 

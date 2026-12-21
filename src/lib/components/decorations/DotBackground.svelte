@@ -30,8 +30,9 @@
         <defs>
             <pattern
                 id={patternId}
-                width="14"
-                height="14"
+                width="0.88rem"
+                height="0.88rem"
+                viewBox="0 0 14 14"
                 patternUnits="userSpaceOnUse"
             >
                 <circle
@@ -46,10 +47,10 @@
         <rect width="100%" height="100%" fill="url(#{patternId})" />
         {#if showBorder}
             <rect
-                x="10"
-                y="10"
-                width="calc(100% - 20px)"
-                height="calc(100% - 20px)"
+                x="0.63rem"
+                y="0.63rem"
+                width="calc(100% - 1.25rem)"
+                height="calc(100% - 1.25rem)"
                 fill="none"
                 stroke="var(--color-dark-12)"
                 stroke-width="1"

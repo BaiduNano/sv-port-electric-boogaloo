@@ -11,6 +11,12 @@
         -moz-osx-font-smoothing: grayscale;
     }
 
+    @media (min-width: 1024px) {
+        html {
+            font-size: var(--text-root-desktop);
+        }
+    }
+
     body {
         margin: 0;
         min-height: 100vh;
@@ -105,7 +111,7 @@
     from {
         clip-path: inset(0 0 100% 0);
         opacity: 0.35;
-        transform: translateY(-10px);
+        transform: translateY(-0.63rem);
     }
     to {
         clip-path: inset(0 0 0% 0);

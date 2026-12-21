@@ -30,16 +30,16 @@
     --color-dark-35: rgba(38, 40, 43, 0.36);
     --color-dark-12: rgba(38, 40, 43, 0.12);
 
-    /* Box shadows */
-    --shadow-sm: 0 2px 6px rgba(38, 40, 43, 0.13);
-    --shadow-md: 0 4px 14px rgba(38, 40, 43, 0.13);
-    --shadow-lg: 0 8px 20px rgba(38, 40, 43, 0.22);
+    /* Box shadows (rem-based so they scale proportionally across 720p / 1080p / 4K) */
+    --shadow-sm: 0 0.13rem 0.38rem rgba(38, 40, 43, 0.13);
+    --shadow-md: 0 0.25rem 0.88rem rgba(38, 40, 43, 0.13);
+    --shadow-lg: 0 0.5rem 1.25rem rgba(38, 40, 43, 0.22);
 
     /* Drop shadows (hero character, folder cards, and popup) */
-    --drop-shadow-hero: 0 14px 22px rgba(38, 40, 43, 0.12);
-    --drop-shadow-card: 0 6px 16px rgba(38, 40, 43, 0.13);
-    --drop-shadow-card-hover: 0 12px 24px rgba(38, 40, 43, 0.22);
-    --drop-shadow-popup: 0 16px 36px rgba(38, 40, 43, 0.22);
+    --drop-shadow-hero: 0 0.88rem 1.38rem rgba(38, 40, 43, 0.12);
+    --drop-shadow-card: 0 0.38rem 1rem rgba(38, 40, 43, 0.13);
+    --drop-shadow-card-hover: 0 0.75rem 1.5rem rgba(38, 40, 43, 0.22);
+    --drop-shadow-popup: 0 1rem 2.25rem rgba(38, 40, 43, 0.22);
 
     /* Light backgrounds and text */
     --color-bg-light: #f4f5f3;
@@ -60,19 +60,22 @@
     --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "Azeret Mono", ui-monospace, SFMono-Regular, monospace;
 
+    /* Root scaling (154% scale of 1080p baseline, proportional across 720p / 1080p / 1440p / 4K) */
+    --text-root-desktop: clamp(16.2px, min(1.29vw, 2.29vh), 49.5px);
+
     /* Font sizes */
-    --text-micro: 0.625rem;
+    --text-micro: 0.63rem;
     --text-xs: 0.75rem;
-    --text-sm: 0.875rem;
+    --text-sm: 0.88rem;
     --text-base: 1rem;
-    --text-lg: 1.125rem;
+    --text-lg: 1.13rem;
     --text-xl: 1.5rem;
     --text-2xl: 2rem;
     --text-3xl: 2.5rem;
-    --text-vertical: clamp(2.5rem, 4.5vw, 4.25rem);
+    --text-vertical: 4.25rem;
 
     /* Letter spacing */
-    --tracking-tight: -0.025em;
+    --tracking-tight: -0.03em;
     --tracking-wider: 0.05em;
     --tracking-tag: 0.16em;
     --tracking-label: 0.22em;
@@ -93,7 +96,7 @@
     --spacing-social: 9.5rem;
     --spacing-popup-panel: 24rem;
     --spacing-card-2: calc(50% - 0.75rem);
-    --spacing-card-3: calc(33.333% - 1rem);
+    --spacing-card-3: calc(33.33% - 1rem);
 }
 
 :root {

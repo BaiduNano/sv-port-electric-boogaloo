@@ -47,12 +47,30 @@
     let { project, category, index = 0, onOpen }: Props = $props();
 
     let show = $state(false);
+    let descBox = $state<HTMLParagraphElement | null>(null);
+    let isLongDesc = $state(false);
     let links = $derived(getProjectLinks(project));
     let previewPosition = $derived.by(() => {
         const x = project.media["x-offset"] ?? project["x-offset"];
         const y = project.media["y-offset"] ?? project["y-offset"];
         if (x === undefined && y === undefined) return undefined;
         return `${formatOffset(x)} ${formatOffset(y)}`;
+    });
+
+    function checkDescOverflow() {
+        if (!descBox) return;
+        isLongDesc = descBox.scrollHeight > descBox.clientHeight + 1;
+    }
+
+    $effect(() => {
+        void project.description;
+        if (!descBox) return;
+        checkDescOverflow();
+
+        if (typeof ResizeObserver === "undefined") return;
+        const observer = new ResizeObserver(checkDescOverflow);
+        observer.observe(descBox);
+        return () => observer.disconnect();
     });
 
     function handleKey(event: KeyboardEvent) {
@@ -135,7 +153,10 @@
                             {project.title}
                         </h3>
                         <p
-                            class="m-0 font-sans text-sm leading-relaxed text-gray"
+                            bind:this={descBox}
+                            class="desc-preview m-0 overflow-hidden whitespace-pre-line font-sans text-sm leading-relaxed text-gray {isLongDesc
+                                ? 'desc-fade'
+                                : ''}"
                         >
                             {project.description}
                         </p>
@@ -186,5 +207,24 @@
         outline: 2px solid var(--color-dark);
         outline-offset: 4px;
         border-radius: 0.75rem;
+    }
+
+    /* Limit preview card description to 1 line height */
+    .desc-preview {
+        height: 1.63em;
+    }
+
+    /* Fade vertically when description is longer than 1 line */
+    .desc-fade {
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            var(--color-dark) 15%,
+            var(--color-transparent) 100%
+        );
+        mask-image: linear-gradient(
+            to bottom,
+            var(--color-dark) 15%,
+            var(--color-transparent) 100%
+        );
     }
 </style>

@@ -1,0 +1,14 @@
+{
+    "title": "Castle of Impi",
+    "code": "G251224",
+    "category": "games",
+    "year": "24 Dec 2025",
+    "description": "A 2D puzzle adventure game following a girl who had lost her memories navigating through an unknown place. You as a player is tasked to solve the puzzles to reach the next stage.",
+    "media": {
+        "preview-src": "projects/low/WVOr08.webp",
+        "full-src": "projects/high/WVOr08.webp"
+    },
+    "links": {
+        "nf-fa-itch_io": "https://baidunano.itch.io/castle-of-impi"
+    }
+}

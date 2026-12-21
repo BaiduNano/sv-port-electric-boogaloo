@@ -1,25 +1,17 @@
 <script lang="ts">
     import { fade } from "svelte/transition";
-    import { onScrollIntoView } from "$lib/scrollReveal";
 
     interface Props {
         delay?: number;
     }
 
-    let { delay = 80 }: Props = $props();
-    let show = $state(false);
+    let { delay = 220 }: Props = $props();
 </script>
 
+<!-- Frosted blur overlay with dark center gradient anchored across the bottom of the first page -->
 <div
-    class="relative flex h-3.5 w-full items-center justify-center overflow-hidden bg-bg-light"
-    {@attach onScrollIntoView(() => (show = true), 0.2)}
+    class="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-8 w-full overflow-hidden backdrop-blur-md"
+    style="background: linear-gradient(90deg, var(--color-transparent) 0%, var(--color-white-dim) 22%, var(--color-dark-70) 42%, var(--color-dark) 50%, var(--color-dark-70) 58%, var(--color-white-dim) 78%, var(--color-transparent) 100%);"
+    in:fade={{ duration: 550, delay }}
     aria-hidden="true"
->
-    {#if show}
-        <div
-            class="pointer-events-none absolute inset-0"
-            style="background: linear-gradient(90deg, var(--color-bg-light) 0%, var(--color-accent_primary) 16%, var(--color-accent_primary-light) 32%, var(--color-dark-soft) 46%, var(--color-dark) 50%, var(--color-dark-soft) 54%, var(--color-accent_primary-light) 68%, var(--color-accent_primary) 84%, var(--color-bg-light) 100%);"
-            in:fade={{ duration: 550, delay }}
-        ></div>
-    {/if}
-</div>
+></div>

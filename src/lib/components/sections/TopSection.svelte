@@ -8,6 +8,7 @@
     import TopLeftMark from "$lib/components/decorations/TopLeftMark.svelte";
     import PointerLine from "$lib/components/decorations/PointerLine.svelte";
     import StarRow from "$lib/components/decorations/StarRow.svelte";
+    import SectionDivider from "$lib/components/decorations/SectionDivider.svelte";
     import MediaBox from "$lib/components/ui/MediaBox.svelte";
     import Button from "$lib/components/ui/Button.svelte";
     import SocialButtons from "$lib/components/ui/SocialButtons.svelte";
@@ -67,7 +68,7 @@
             class="relative aspect-square w-full max-w-hero-stage shrink-0 lg:aspect-auto lg:h-full lg:max-w-none lg:flex-1"
         >
             <SquareShape
-                delay={0.08}
+                delay={0.0}
                 extraClass="absolute inset-0 flex items-center justify-center p-2 pb-6 sm:p-4 sm:pb-8 lg:p-8 lg:pb-16"
             />
 
@@ -86,7 +87,7 @@
 
         <!-- Name, Roles, and Social Links -->
         <div
-            class="relative z-30 flex w-full flex-col items-center pb-8 lg:flex-1 lg:self-center lg:pb-12"
+            class="relative z-30 flex w-full flex-col items-center pb-14 lg:flex-1 lg:self-center lg:pb-12"
         >
             <div
                 class="flex w-full max-w-info flex-col gap-4"
@@ -163,4 +164,6 @@
             </div>
         </div>
     </div>
+
+    <SectionDivider delay={220} />
 </section>

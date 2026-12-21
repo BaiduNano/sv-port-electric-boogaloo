@@ -23,9 +23,10 @@
     interface Props {
         extraClass?: string;
         delay?: number;
+        squareDelay?: number;
     }
 
-    let { extraClass = "", delay = 0.08 }: Props = $props();
+    let { extraClass = "", delay = 0.0, squareDelay = 0.3 }: Props = $props();
 
     const uid = $props.id();
     const clipId = `square-inside-${uid}`;
@@ -149,7 +150,7 @@
             pathLength="1400"
             class="draw-line fade-fill"
             style="--line-len: 1400; --line-speed: 0.95s; --line-delay: {delay +
-                0.16}s; --fill-delay: {delay + 0.52}s;"
+                0.16}s; --fill-delay: {delay + squareDelay}s;"
         />
 
         <!-- Vertical cutout lines with continuous stroke progress animation -->
