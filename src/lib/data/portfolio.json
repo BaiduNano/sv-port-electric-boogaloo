@@ -1,0 +1,32 @@
+{
+    "year": "2026",
+    "nameTop": "BAIDU",
+    "nameBottom": "NANO",
+    "bigBgText": "WELCOME",
+    "sideBgText": "BAIDUNANO",
+    "starCount": 5,
+    "heroImage": {
+        "src": "hero/momiji_char_smol.webp",
+        "alt": "Momiji character illustration by BaiduNano"
+    },
+    "categories": [
+        {
+            "id": "art",
+            "title": "Illustrator",
+            "shortTitle": "2D ART",
+            "icon": "nf-fa-paint_brush"
+        },
+        {
+            "id": "3d",
+            "title": "3D Modeler",
+            "shortTitle": "3D WORKS",
+            "icon": "nf-fa-cube"
+        },
+        {
+            "id": "games",
+            "title": "Game Developer",
+            "shortTitle": "GAME DEV",
+            "icon": "nf-fa-gamepad"
+        }
+    ]
+}

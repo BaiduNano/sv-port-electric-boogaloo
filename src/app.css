@@ -1,0 +1,248 @@
+@import "./theme.css";
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--color-bg-light);
+        color: var(--color-dark);
+        font-family: var(--font-sans);
+        font-size: var(--text-base);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background-color: var(--color-bg-light);
+        color: var(--color-dark);
+    }
+
+    ::selection {
+        background-color: var(--color-dark);
+        color: var(--color-accent_primary);
+    }
+}
+
+/* Line drawing entrance animations */
+@keyframes draw-line-anim {
+    from {
+        stroke-dashoffset: var(--line-len, 1000);
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fade-fill-anim {
+    from {
+        fill-opacity: 0;
+    }
+    to {
+        fill-opacity: 1;
+    }
+}
+
+/* Button hover shine and click ripple */
+@keyframes button-shine-anim {
+    from {
+        transform: translateX(-110%) skewX(-18deg);
+    }
+    to {
+        transform: translateX(220%) skewX(-18deg);
+    }
+}
+
+@keyframes click-ripple-anim {
+    from {
+        transform: scale(0.2);
+        opacity: 0.75;
+    }
+    to {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+/* Idle background and decoration animations */
+@keyframes wave-move-anim {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes star-blink-anim {
+    0%,
+    72%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    84% {
+        opacity: 0.55;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes dot-pulse-anim {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(0.72);
+    }
+}
+
+/* Top-to-bottom media reveal (like progressive lazy loading) */
+@keyframes reveal-top-down-anim {
+    from {
+        clip-path: inset(0 0 100% 0);
+        opacity: 0.35;
+        transform: translateY(-10px);
+    }
+    to {
+        clip-path: inset(0 0 0% 0);
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Loading scan bar sweeping top to bottom while resource loads */
+@keyframes loading-scan-anim {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(300%);
+    }
+}
+
+/* Subtle loading pulse for icons while Nerd Fonts loads */
+@keyframes icon-pulse-anim {
+    0%,
+    100% {
+        opacity: 0.25;
+        transform: scale(0.85);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+}
+
+/* Continuous stroke progress loop for square emblem (uses pathLength="100") */
+@keyframes line-progress-anim {
+    0% {
+        stroke-dasharray: 98 2;
+        stroke-dashoffset: 0;
+    }
+    35% {
+        stroke-dasharray: 72 28;
+        stroke-dashoffset: -35;
+    }
+    70% {
+        stroke-dasharray: 82 18;
+        stroke-dashoffset: -70;
+    }
+    100% {
+        stroke-dasharray: 98 2;
+        stroke-dashoffset: -100;
+    }
+}
+
+.draw-line {
+    stroke-dasharray: var(--line-len, 1000);
+    stroke-dashoffset: var(--line-len, 1000);
+    animation: draw-line-anim var(--line-speed, 1.1s)
+        cubic-bezier(0.22, 1, 0.36, 1) var(--line-delay, 0s) forwards;
+}
+
+.fade-fill {
+    fill-opacity: 0;
+    animation: fade-fill-anim 0.45s ease-out var(--fill-delay, 0.75s) forwards;
+}
+
+.wave-move {
+    width: 200%;
+    will-change: transform;
+    animation: wave-move-anim var(--wave-speed, 28s) linear infinite;
+}
+
+.star-blink {
+    transform-origin: center;
+    animation: star-blink-anim 5.2s ease-in-out var(--star-delay, 1.4s) infinite;
+}
+
+.dot-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dot-pulse-anim 2.8s ease-in-out 1.4s infinite;
+}
+
+.line-progress {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 100;
+    animation:
+        draw-line-anim var(--line-speed, 1s) cubic-bezier(0.22, 1, 0.36, 1)
+            var(--line-delay, 0s) forwards,
+        line-progress-anim var(--loop-speed, 8s) linear var(--loop-delay, 1.8s)
+            infinite;
+}
+
+.reveal-top-down {
+    animation: reveal-top-down-anim var(--reveal-speed, 0.75s)
+        cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) both;
+}
+
+.loading-scan {
+    animation: loading-scan-anim 1.3s ease-in-out infinite;
+}
+
+.icon-loading {
+    width: 1em;
+    height: 1em;
+    animation: icon-pulse-anim 1.1s ease-in-out infinite;
+}
+
+.vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+}
+
+.nerd-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    font-style: normal;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .draw-line,
+    .line-progress {
+        animation: none;
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+    }
+    .fade-fill {
+        animation: none;
+        fill-opacity: 1;
+    }
+    .wave-move,
+    .star-blink,
+    .dot-pulse,
+    .reveal-top-down,
+    .loading-scan,
+    .icon-loading {
+        animation: none;
+    }
+}

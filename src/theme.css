@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/*
+ * Theme colors, typography, shadows, and layout sizes live in this file only.
+ * Default Tailwind colors, font sizes, shadows, trackings, and containers are turned off.
+ */
+@theme {
+    --color-*: initial;
+    --text-*: initial;
+    --shadow-*: initial;
+    --drop-shadow-*: initial;
+    --tracking-*: initial;
+    --container-*: initial;
+
+    /* Primary and secondary accent colors */
+    --color-accent_primary: #fff100;
+    --color-accent_primary-dark: #e6d700;
+    --color-accent_primary-darker: #d1c200;
+    --color-accent_primary-light: #fff880;
+    --color-accent_primary-glow: rgba(255, 241, 0, 0.45);
+
+    --color-accent_secondary: #9ae62e;
+    --color-accent_secondary-dark: #74ba16;
+    --color-accent_secondary-glow: rgba(154, 230, 46, 0.35);
+
+    /* Dark text and surfaces */
+    --color-dark: #26282b;
+    --color-dark-soft: #3e4146;
+    --color-dark-70: rgba(38, 40, 43, 0.72);
+    --color-dark-35: rgba(38, 40, 43, 0.36);
+    --color-dark-12: rgba(38, 40, 43, 0.12);
+
+    /* Box shadows */
+    --shadow-sm: 0 2px 6px rgba(38, 40, 43, 0.13);
+    --shadow-md: 0 4px 14px rgba(38, 40, 43, 0.13);
+    --shadow-lg: 0 8px 20px rgba(38, 40, 43, 0.22);
+
+    /* Drop shadows (hero character, folder cards, and popup) */
+    --drop-shadow-hero: 0 14px 22px rgba(38, 40, 43, 0.12);
+    --drop-shadow-card: 0 6px 16px rgba(38, 40, 43, 0.13);
+    --drop-shadow-card-hover: 0 12px 24px rgba(38, 40, 43, 0.22);
+    --drop-shadow-popup: 0 16px 36px rgba(38, 40, 43, 0.22);
+
+    /* Light backgrounds and text */
+    --color-bg-light: #f4f5f3;
+    --color-white: #ffffff;
+    --color-white-glass: rgba(255, 255, 255, 0.88);
+    --color-white-faded: rgba(255, 255, 255, 0.76);
+    --color-white-dim: rgba(255, 255, 255, 0.28);
+
+    --color-wave-line: #e2e5de;
+    --color-line-gray: #ced2ca;
+    --color-gray: #686d73;
+
+    --color-transparent: transparent;
+    --color-current: currentColor;
+
+    /* Fonts */
+    --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Azeret Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Font sizes */
+    --text-micro: 0.625rem;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.5rem;
+    --text-2xl: 2rem;
+    --text-3xl: 2.5rem;
+    --text-vertical: clamp(2.5rem, 4.5vw, 4.25rem);
+
+    /* Letter spacing */
+    --tracking-tight: -0.025em;
+    --tracking-wider: 0.05em;
+    --tracking-tag: 0.16em;
+    --tracking-label: 0.22em;
+    --tracking-brand: 0.46em;
+
+    /* Line heights */
+    --leading-compressed: 0.86;
+
+    /* Container widths */
+    --container-hero-stage: 26rem;
+    --container-info: 28rem;
+    --container-site: 90rem;
+
+    /* Component layout sizes */
+    --spacing-pointer-w: 11.25rem;
+    --spacing-pointer-h: 8.75rem;
+    --spacing-social-sm: 8.25rem;
+    --spacing-social: 9.5rem;
+    --spacing-popup-panel: 24rem;
+    --spacing-card-2: calc(50% - 0.75rem);
+    --spacing-card-3: calc(33.333% - 1rem);
+}
+
+:root {
+    color-scheme: light;
+}
