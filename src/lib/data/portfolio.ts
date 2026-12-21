@@ -13,7 +13,7 @@ const assetFiles = import.meta.glob(
     },
 ) as { [path: string]: string };
 
-// Loads every project JSON file inside src/lib/data/projects/ in natural filename order
+// Loads every project JSON file inside src/lib/data/projects/
 const projectFiles = import.meta.glob("/src/lib/data/projects/*.json", {
     eager: true,
     import: "default",
@@ -32,7 +32,7 @@ function getAssetUrl(fileName: string): string {
 }
 
 const config = configJson as SiteConfig;
-// Loads every project JSON file inside src/lib/data/projects/ in reverse order (newest first)
+// Sort projects in reverse filename order (newest first)
 const projectList: Project[] = Object.entries(projectFiles)
     .sort(([pathA], [pathB]) =>
         pathB.localeCompare(pathA, undefined, { numeric: true }),

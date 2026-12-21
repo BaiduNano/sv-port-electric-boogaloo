@@ -50,9 +50,7 @@
     let waveCount = 0;
 
     function showClickWave(event: PointerEvent) {
-        const box = (
-            event.currentTarget as HTMLElement
-        ).getBoundingClientRect();
+        const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
         clickWave = {
             id: ++waveCount,
             x: ((event.clientX - box.left) / box.width) * 100,
@@ -61,11 +59,8 @@
     }
 
     let activeColor = $derived<ButtonColor>(isActive ? "active" : color);
-    let isDarkButton = $derived(
-        activeColor === "dark" || activeColor === "active",
-    );
     let dotColor = $derived(
-        isDarkButton
+        activeColor === "dark" || activeColor === "active"
             ? "bg-white-dim group-hover:bg-accent_primary"
             : "bg-dark-35 group-hover:bg-accent_primary",
     );
@@ -81,7 +76,7 @@
     );
 </script>
 
-{#snippet buttonInside()}
+{#snippet buttonContent()}
     <span
         class="btn-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-accent_primary-glow opacity-0"
         aria-hidden="true"
@@ -127,13 +122,9 @@
         onpointerdown={showClickWave}
         {onclick}
         class={allClasses}
-        in:scale={{
-            duration: 360,
-            delay: Math.round(delay * 350),
-            start: 0.92,
-        }}
+        in:scale={{ duration: 360, delay: Math.round(delay * 350), start: 0.92 }}
     >
-        {@render buttonInside()}
+        {@render buttonContent()}
     </a>
 {:else}
     <button
@@ -143,26 +134,20 @@
         onpointerdown={showClickWave}
         {onclick}
         class={allClasses}
-        in:scale={{
-            duration: 360,
-            delay: Math.round(delay * 350),
-            start: 0.92,
-        }}
+        in:scale={{ duration: 360, delay: Math.round(delay * 350), start: 0.92 }}
     >
-        {@render buttonInside()}
+        {@render buttonContent()}
     </button>
 {/if}
 
 <style>
     .my-btn:hover .btn-shine {
         opacity: 1;
-        animation: button-shine-anim 0.55s cubic-bezier(0.22, 1, 0.36, 1)
-            forwards;
+        animation: button-shine-anim 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .btn-ripple {
-        animation: click-ripple-anim 0.45s cubic-bezier(0.16, 1, 0.3, 1)
-            forwards;
+        animation: click-ripple-anim 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .my-btn:focus-visible {

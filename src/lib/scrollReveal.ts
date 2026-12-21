@@ -6,7 +6,16 @@ interface ObserverBucket {
 }
 
 const buckets = new Map<string, ObserverBucket>();
-const jumpRevealCallbacks = new Set<() => void>();
+const jumpReveals = new Set<() => void>();
+
+function stopWatching(key: string, bucket: ObserverBucket, element: Element) {
+    bucket.callbacks.delete(element);
+    bucket.observer.unobserve(element);
+    if (bucket.callbacks.size === 0) {
+        bucket.observer.disconnect();
+        buckets.delete(key);
+    }
+}
 
 function getBucket(threshold: number, rootMargin: string): ObserverBucket {
     const key = `${threshold}|${rootMargin}`;
@@ -20,13 +29,8 @@ function getBucket(threshold: number, rootMargin: string): ObserverBucket {
                 if (!entry.isIntersecting) continue;
                 const onShow = callbacks.get(entry.target);
                 if (!onShow) continue;
-                callbacks.delete(entry.target);
-                observer.unobserve(entry.target);
+                stopWatching(key, bucket, entry.target);
                 onShow();
-            }
-            if (callbacks.size === 0) {
-                observer.disconnect();
-                buckets.delete(key);
             }
         },
         { threshold, rootMargin },
@@ -41,7 +45,7 @@ function getBucket(threshold: number, rootMargin: string): ObserverBucket {
 export function scrollToSection(event: MouseEvent, sectionId: string) {
     event.preventDefault();
 
-    for (const reveal of Array.from(jumpRevealCallbacks)) {
+    for (const reveal of Array.from(jumpReveals)) {
         reveal();
     }
 
@@ -53,7 +57,7 @@ export function scrollToSection(event: MouseEvent, sectionId: string) {
     });
 }
 
-// Runs a callback once when the element scrolls into view using a shared IntersectionObserver
+// Runs a callback once when the element scrolls into view
 export function onScrollIntoView(
     onShow: () => void,
     amountVisible = 0.12,
@@ -70,30 +74,20 @@ export function onScrollIntoView(
         const bucket = getBucket(amountVisible, margin);
 
         const trigger = () => {
-            bucket.callbacks.delete(element);
-            bucket.observer.unobserve(element);
-            jumpRevealCallbacks.delete(trigger);
-            if (bucket.callbacks.size === 0) {
-                bucket.observer.disconnect();
-                buckets.delete(key);
-            }
+            stopWatching(key, bucket, element);
+            jumpReveals.delete(trigger);
             onShow();
         };
 
         bucket.callbacks.set(element, trigger);
         bucket.observer.observe(element);
         if (revealOnJump) {
-            jumpRevealCallbacks.add(trigger);
+            jumpReveals.add(trigger);
         }
 
         return () => {
-            bucket.callbacks.delete(element);
-            bucket.observer.unobserve(element);
-            jumpRevealCallbacks.delete(trigger);
-            if (bucket.callbacks.size === 0) {
-                bucket.observer.disconnect();
-                buckets.delete(key);
-            }
+            stopWatching(key, bucket, element);
+            jumpReveals.delete(trigger);
         };
     };
 }

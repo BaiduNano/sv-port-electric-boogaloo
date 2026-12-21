@@ -1,28 +1,21 @@
 <script module lang="ts">
     import type { MediaOffset } from "$lib/types";
 
-    const POSITION_KEYWORDS = new Set([
-        "top",
-        "bottom",
-        "left",
-        "right",
-        "center",
-    ]);
+    const POSITION_WORDS = new Set(["top", "bottom", "left", "right", "center"]);
 
+    // Converts a simple offset like -25, "-40%", or "top" into a CSS object-position value
     function formatOffset(offset: MediaOffset | undefined): string {
-        if (offset === undefined || offset === "") return "50%";
-        if (typeof offset === "number") {
-            if (offset === 0) return "50%";
-            return offset < 0
-                ? `calc(50% - ${Math.abs(offset)}%)`
-                : `calc(50% + ${offset}%)`;
-        }
-        const raw = offset.trim();
-        if (!raw || raw === "0" || raw === "0%" || raw === "0px") return "50%";
-        if (POSITION_KEYWORDS.has(raw.toLowerCase())) return raw.toLowerCase();
-        const withUnit = /^[+-]?\d+(\.\d+)?$/.test(raw) ? `${raw}%` : raw;
-        if (withUnit.startsWith("-")) return `calc(50% - ${withUnit.slice(1)})`;
-        return `calc(50% + ${withUnit.replace(/^\+/, "")})`;
+        if (offset === undefined || offset === "" || offset === 0) return "50%";
+
+        const value = typeof offset === "number" ? `${offset}%` : offset.trim();
+        const lower = value.toLowerCase();
+        if (!lower || lower === "0" || lower === "0%" || lower === "0px") return "50%";
+        if (POSITION_WORDS.has(lower)) return lower;
+
+        const amount = /^[+-]?\d+(\.\d+)?$/.test(value) ? `${value}%` : value;
+        return amount.startsWith("-")
+            ? `calc(50% - ${amount.slice(1)})`
+            : `calc(50% + ${amount.replace(/^\+/, "")})`;
     }
 </script>
 
@@ -53,22 +46,25 @@
     let previewPosition = $derived.by(() => {
         const x = project.media["x-offset"] ?? project["x-offset"];
         const y = project.media["y-offset"] ?? project["y-offset"];
-        if (x === undefined && y === undefined) return undefined;
-        return `${formatOffset(x)} ${formatOffset(y)}`;
+        return x === undefined && y === undefined
+            ? undefined
+            : `${formatOffset(x)} ${formatOffset(y)}`;
     });
-
-    function checkDescOverflow() {
-        if (!descBox) return;
-        isLongDesc = descBox.scrollHeight > descBox.clientHeight + 1;
-    }
 
     $effect(() => {
         void project.description;
         if (!descBox) return;
-        checkDescOverflow();
 
+        const updateOverflow = () => {
+            if (descBox) {
+                isLongDesc = descBox.scrollHeight > descBox.clientHeight + 1;
+            }
+        };
+
+        updateOverflow();
         if (typeof ResizeObserver === "undefined") return;
-        const observer = new ResizeObserver(checkDescOverflow);
+
+        const observer = new ResizeObserver(updateOverflow);
         observer.observe(descBox);
         return () => observer.disconnect();
     });
