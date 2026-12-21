@@ -72,9 +72,9 @@
 
 <section
     id="projects"
-    class="relative flex w-full flex-1 flex-col overflow-hidden bg-bg-light px-4 py-12 sm:px-6 md:px-10 lg:px-12"
+    class="relative flex min-h-dvh w-full flex-1 flex-col overflow-hidden bg-bg-light px-4 py-12 sm:px-6 md:px-10 lg:px-12"
     aria-label="Projects"
-    {@attach onScrollIntoView(() => (show = true), 0.08)}
+    {@attach onScrollIntoView(() => (show = true), 0.08, "0px 0px -30px 0px", true)}
 >
     {#if show}
         <DotBackground

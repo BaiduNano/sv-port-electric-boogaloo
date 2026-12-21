@@ -2,6 +2,7 @@
     import { fly } from "svelte/transition";
     import type { SiteData } from "$lib/types";
     import { myEmail, myName } from "$lib/data/socials";
+    import { scrollToSection } from "$lib/scrollReveal";
     import DotBackground from "$lib/components/decorations/DotBackground.svelte";
     import SquareShape from "$lib/components/decorations/SquareShape.svelte";
     import BigBackgroundText from "$lib/components/decorations/BigBackgroundText.svelte";
@@ -43,7 +44,13 @@
             class="flex flex-row flex-wrap items-center gap-2"
             in:fly={{ y: -14, duration: 480, delay: 160 }}
         >
-            <Button href="#projects" color="white" small={true} delay={0.2}>
+            <Button
+                href="#projects"
+                color="white"
+                small={true}
+                delay={0.2}
+                onclick={(e) => scrollToSection(e, "projects")}
+            >
                 <Icon name="nf-fa-th_large" size="text-xs" delay={200} />
                 <span>PROJECTS</span>
             </Button>
@@ -152,6 +159,7 @@
                         color="dark"
                         delay={0.76}
                         extraClass="w-full sm:flex-1"
+                        onclick={(e) => scrollToSection(e, "projects")}
                     >
                         <span>PROJECTS</span>
                         <Icon

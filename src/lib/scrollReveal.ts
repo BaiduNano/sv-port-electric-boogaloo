@@ -6,6 +6,7 @@ interface ObserverBucket {
 }
 
 const buckets = new Map<string, ObserverBucket>();
+const jumpRevealCallbacks = new Set<() => void>();
 
 function getBucket(threshold: number, rootMargin: string): ObserverBucket {
     const key = `${threshold}|${rootMargin}`;
@@ -36,11 +37,28 @@ function getBucket(threshold: number, rootMargin: string): ObserverBucket {
     return bucket;
 }
 
+// Reveals section layouts before smooth-scrolling so anchor jumps never stop short
+export function scrollToSection(event: MouseEvent, sectionId: string) {
+    event.preventDefault();
+
+    for (const reveal of Array.from(jumpRevealCallbacks)) {
+        reveal();
+    }
+
+    requestAnimationFrame(() => {
+        const target = document.getElementById(sectionId);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(history.state, "", `#${sectionId}`);
+    });
+}
+
 // Runs a callback once when the element scrolls into view using a shared IntersectionObserver
 export function onScrollIntoView(
     onShow: () => void,
     amountVisible = 0.12,
     margin = "0px 0px -30px 0px",
+    revealOnJump = false,
 ): Attachment<HTMLElement> {
     return (element) => {
         if (typeof IntersectionObserver === "undefined") {
@@ -50,12 +68,28 @@ export function onScrollIntoView(
 
         const key = `${amountVisible}|${margin}`;
         const bucket = getBucket(amountVisible, margin);
-        bucket.callbacks.set(element, onShow);
+
+        const trigger = () => {
+            bucket.callbacks.delete(element);
+            bucket.observer.unobserve(element);
+            jumpRevealCallbacks.delete(trigger);
+            if (bucket.callbacks.size === 0) {
+                bucket.observer.disconnect();
+                buckets.delete(key);
+            }
+            onShow();
+        };
+
+        bucket.callbacks.set(element, trigger);
         bucket.observer.observe(element);
+        if (revealOnJump) {
+            jumpRevealCallbacks.add(trigger);
+        }
 
         return () => {
             bucket.callbacks.delete(element);
             bucket.observer.unobserve(element);
+            jumpRevealCallbacks.delete(trigger);
             if (bucket.callbacks.size === 0) {
                 bucket.observer.disconnect();
                 buckets.delete(key);

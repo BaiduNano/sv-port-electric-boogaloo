@@ -95,6 +95,7 @@
     --spacing-social-sm: 8.25rem;
     --spacing-social: 9.5rem;
     --spacing-popup-panel: 24rem;
+    --spacing-banner: 10.5rem;
     --spacing-card-2: calc(50% - 0.75rem);
     --spacing-card-3: calc(33.33% - 1rem);
 }

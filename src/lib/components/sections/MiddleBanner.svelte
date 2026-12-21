@@ -20,9 +20,9 @@
 
 <!-- Desktop banner between hero and projects (hidden on mobile) -->
 <section
-    class="relative hidden w-full flex-col overflow-hidden bg-bg-light lg:flex"
+    class="relative hidden min-h-banner w-full flex-col overflow-hidden bg-bg-light lg:flex"
     aria-label="Portfolio banner"
-    {@attach onScrollIntoView(() => (show = true), 0.15)}
+    {@attach onScrollIntoView(() => (show = true), 0.15, "0px 0px -30px 0px", true)}
 >
     {#if show}
         <DotBackground
