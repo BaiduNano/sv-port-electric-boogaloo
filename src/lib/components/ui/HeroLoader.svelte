@@ -1,22 +1,22 @@
 <script lang="ts">
     import { fade } from "svelte/transition";
     import type { Snippet } from "svelte";
+    import { isVideoUrl, markMediaLoaded } from "$lib/mediaPreloader";
 
     interface Props {
         src: string;
+        onReady?: () => void;
         children?: Snippet;
     }
 
-    let { src, children }: Props = $props();
+    let { src, onReady, children }: Props = $props();
 
     let heroReady = $state(false);
 
     $effect(() => {
-        if (
-            /\.(mp4|webm)(\?.*|#.*)?$/i.test(src) ||
-            typeof Image === "undefined"
-        ) {
+        if (isVideoUrl(src) || typeof Image === "undefined") {
             heroReady = true;
+            onReady?.();
             return;
         }
 
@@ -25,7 +25,10 @@
         img.src = src;
 
         const done = () => {
-            if (!cancelled) heroReady = true;
+            if (cancelled) return;
+            if (img.naturalWidth > 0) markMediaLoaded(src, img);
+            heroReady = true;
+            onReady?.();
         };
         const ready = () => {
             img.decode?.().catch(() => {}).finally(done) ?? done();

@@ -2,6 +2,12 @@
     import { fade } from "svelte/transition";
     import type { MediaInfo } from "$lib/types";
     import { onScrollIntoView } from "$lib/scrollReveal";
+    import {
+        beginPriorityMedia,
+        isMediaLoaded,
+        isVideoUrl,
+        markMediaLoaded,
+    } from "$lib/mediaPreloader";
     import Icon from "$lib/components/icons/Icon.svelte";
 
     interface Props {
@@ -29,34 +35,47 @@
     }: Props = $props();
 
     let inViewport = $state(false);
-    let loaded = $state(false);
-    let failed = $state(false);
+    let loadedSrc = $state<string | null>(null);
+    let failedSrc = $state<string | null>(null);
     let imgTag = $state<HTMLImageElement | null>(null);
     let videoTag = $state<HTMLVideoElement | null>(null);
 
-    let shouldLoad = $derived(!lazy || inViewport);
+    let shouldLoad = $derived(!lazy || inViewport || isMediaLoaded(media.src));
+    let loaded = $derived(loadedSrc === media.src || isMediaLoaded(media.src));
+    let failed = $derived(failedSrc === media.src);
     let fitStyle = $derived(
         fit === "contain" ? "object-contain" : "object-cover",
     );
-    let isVideo = $derived(/\.(mp4|webm)(\?.*|#.*)?$/i.test(media.src));
+    let isVideo = $derived(isVideoUrl(media.src));
     let mediaStyle = $derived(
         `--reveal-speed: ${speed}s; --reveal-delay: ${delay}ms;${objectPosition ? ` object-position: ${objectPosition};` : ""}`,
     );
 
+    // Pause background preloading while this visible media is still downloading
     $effect(() => {
-        void media.src;
-        loaded = false;
-        failed = false;
+        const src = media.src;
+        if (!shouldLoad || loaded || failed) return;
 
+        return beginPriorityMedia(src, !lazy);
+    });
+
+    $effect(() => {
+        const src = media.src;
         if (!shouldLoad) return;
 
         if (imgTag && imgTag.complete && imgTag.naturalWidth > 0) {
-            loaded = true;
+            markMediaLoaded(src, imgTag);
+            loadedSrc = src;
         }
         if (videoTag && videoTag.readyState >= 2) {
-            loaded = true;
+            loadedSrc = src;
         }
     });
+
+    function handleImageLoad() {
+        markMediaLoaded(media.src, imgTag);
+        loadedSrc = media.src;
+    }
 </script>
 
 <div
@@ -113,9 +132,9 @@
                     muted
                     playsinline
                     preload={lazy ? "metadata" : "auto"}
-                    onloadeddata={() => (loaded = true)}
-                    oncanplay={() => (loaded = true)}
-                    onerror={() => (failed = true)}
+                    onloadeddata={() => (loadedSrc = media.src)}
+                    oncanplay={() => (loadedSrc = media.src)}
+                    onerror={() => (failedSrc = media.src)}
                     class="h-full w-full {fitStyle} {mediaClass} {loaded
                         ? 'reveal-top-down'
                         : 'opacity-0'}"
@@ -129,9 +148,9 @@
                     alt={media.alt}
                     loading={lazy ? "lazy" : "eager"}
                     decoding="async"
-                    fetchpriority={lazy ? "auto" : "high"}
-                    onload={() => (loaded = true)}
-                    onerror={() => (failed = true)}
+                    fetchpriority="high"
+                    onload={handleImageLoad}
+                    onerror={() => (failedSrc = media.src)}
                     class="h-full w-full {fitStyle} {mediaClass} {loaded
                         ? 'reveal-top-down'
                         : 'opacity-0'}"
