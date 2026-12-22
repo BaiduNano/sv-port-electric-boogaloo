@@ -22,6 +22,11 @@
         <TopSection data={siteData} />
         <MiddleBanner data={siteData} />
         <ProjectsSection data={siteData} />
-        <MiddleBanner data={siteData} minimal={true} yellowLine={true} autoHide={false} />
+        <MiddleBanner
+            data={siteData}
+            minimal={true}
+            yellowLine={true}
+            autoHide={false}
+        />
     </main>
 </HeroLoader>

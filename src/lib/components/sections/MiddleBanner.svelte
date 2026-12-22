@@ -12,9 +12,9 @@
 
     interface Props {
         data: SiteData;
-        minimal: boolean;
-        yellowLine: boolean;
-        autoHide: boolean;
+        minimal?: boolean;
+        yellowLine?: boolean;
+        autoHide?: boolean;
     }
 
     let { data, minimal = false, yellowLine = false, autoHide = true }: Props = $props();

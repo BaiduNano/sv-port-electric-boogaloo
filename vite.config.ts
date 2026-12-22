@@ -1,14 +1,7 @@
-import path from "node:path";
-import { defineConfig } from "vite";
-import { svelte } from "@sveltejs/vite-plugin-svelte";
+import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
 
 export default defineConfig({
-    base: "./",
-    plugins: [tailwindcss(), svelte()],
-    resolve: {
-        alias: {
-            $lib: path.resolve(import.meta.dirname, "src/lib"),
-        },
-    },
+    plugins: [tailwindcss(), sveltekit()],
 });
