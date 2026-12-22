@@ -151,17 +151,7 @@
                 {/each}
             </div>
 
-            <!-- Footer -->
-            <footer
-                class="mt-4 flex flex-row items-center justify-center pt-6"
-                in:fade={{ duration: 450, delay: 250 }}
-            >
-                <span
-                    class="rounded-full bg-white-glass px-5 py-1.5 font-mono text-xs font-bold tracking-label text-dark uppercase shadow-md"
-                >
-                    {myName.toUpperCase()} | {data.year}
-                </span>
-            </footer>
+
         </div>
     {/if}
 </section>

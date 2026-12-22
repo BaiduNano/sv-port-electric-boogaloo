@@ -12,15 +12,18 @@
 
     interface Props {
         data: SiteData;
+        minimal: boolean;
+        yellowLine: boolean;
+        autoHide: boolean;
     }
 
-    let { data }: Props = $props();
+    let { data, minimal = false, yellowLine = false, autoHide = true }: Props = $props();
     let show = $state(false);
 </script>
 
 <!-- Desktop banner between hero and projects (hidden on mobile) -->
 <section
-    class="relative hidden min-h-banner w-full flex-col overflow-hidden bg-bg-light lg:flex"
+    class="relative {autoHide ? "hidden" : ""} min-h-banner w-full flex-col overflow-hidden bg-bg-light lg:flex"
     aria-label="Portfolio banner"
     {@attach onScrollIntoView(() => (show = true), 0.15, "0px 0px -30px 0px", true)}
 >
@@ -39,14 +42,15 @@
             >
                 <div class="flex flex-1 flex-col items-start">
                     <CornerLogo
-                        smallLabel="PORTFOLIO"
-                        topWord={data.nameTop}
-                        bottomWord={data.nameBottom}
+                        smallLabel={!minimal ? "PORTFOLIO" : "" }
+                        topWord={!minimal ? data.nameTop : ""}
+                        bottomWord={!minimal ? data.nameBottom : ""}
+                        isYellow={yellowLine}
                     />
                 </div>
 
                 <div class="flex shrink-0 flex-col items-center gap-3 px-8">
-                    <ColorBar delay={0.25} />
+                    <ColorBar delay={0.25} isYellow={yellowLine} />
                     <div
                         class="flex flex-row items-center"
                         in:fly={{ y: 12, duration: 500, delay: 320 }}
@@ -56,13 +60,13 @@
                 </div>
 
                 <div class="flex flex-1 flex-col items-end">
-                    <YearBadge year={data.year} />
+                    <YearBadge year={data.year} isYellow={yellowLine} />
                 </div>
             </div>
         </div>
 
         <div
-            class="relative mt-auto h-2 w-full bg-accent_secondary"
+            class="relative mt-auto h-2 w-full {!yellowLine ? "bg-accent_secondary" : "bg-accent_primary"}"
             aria-hidden="true"
         >
             <svg class="h-full w-full" preserveAspectRatio="none">
@@ -71,7 +75,7 @@
                     y1="4"
                     x2="100%"
                     y2="4"
-                    stroke="var(--color-accent_secondary-dark)"
+                    stroke="{!yellowLine ? "var(--color-accent_secondary-dark)" : "var(--color-accent_primary-dark)"}"
                     stroke-width="2"
                     pathLength="1000"
                     class="draw-line"

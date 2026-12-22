@@ -3,9 +3,10 @@
 
     interface Props {
         year?: string;
+        isYellow?: boolean;
     }
 
-    let { year = "2026" }: Props = $props();
+    let { year = "2026", isYellow = false}: Props = $props();
 </script>
 
 <div
@@ -16,7 +17,7 @@
         class="flex items-center gap-2 rounded-full bg-dark-soft px-4 py-1.5 shadow-md"
     >
         <span
-            class="inline-block h-1.5 w-1.5 rounded-full bg-accent_secondary"
+            class="inline-block h-1.5 w-1.5 rounded-full {!isYellow ? "bg-accent_secondary" : "bg-accent_primary"}"
             aria-hidden="true"
         ></span>
         <span

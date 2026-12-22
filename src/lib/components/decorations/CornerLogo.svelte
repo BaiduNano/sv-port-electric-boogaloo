@@ -5,12 +5,14 @@
         smallLabel?: string;
         topWord?: string;
         bottomWord?: string;
+        isYellow?: boolean;
     }
 
     let {
         smallLabel = "PORTFOLIO",
         topWord = "BAIDU",
         bottomWord = "NANO",
+        isYellow = false
     }: Props = $props();
 </script>
 
@@ -62,7 +64,7 @@
                     y="2"
                     width="5"
                     height="5"
-                    fill="var(--color-accent_secondary)"
+                    fill={!isYellow ? "var(--color-accent_secondary)" : "var(--color-accent_primary)"}
                 />
                 <line
                     x1="10"

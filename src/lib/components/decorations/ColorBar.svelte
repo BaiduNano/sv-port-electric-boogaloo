@@ -2,9 +2,10 @@
     interface Props {
         extraClass?: string;
         delay?: number;
+        isYellow?: boolean;
     }
 
-    let { extraClass = "", delay = 0.4 }: Props = $props();
+    let { extraClass = "", delay = 0.4, isYellow = false }: Props = $props();
 </script>
 
 <div class="inline-flex items-center {extraClass}" aria-hidden="true">
@@ -14,7 +15,7 @@
             y1="3"
             x2="34"
             y2="3"
-            stroke="var(--color-accent_secondary)"
+            stroke={!isYellow ? "var(--color-accent_secondary)" : "var(--color-accent_primary)"}
             stroke-width="4"
             pathLength="40"
             class="draw-line"
