@@ -186,6 +186,7 @@
                                             textSize="text-sm"
                                             svgSize="h-4 w-4"
                                             delay={0.2 + i * 0.05}
+                                            extraClass={"mx-2"}
                                         />
                                     </Button>
                                 {/each}
